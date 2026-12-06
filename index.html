@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌿 Family Gathering - The ANP Villas 2027</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1b4332;
+            --primary-light: #2d6a4f;
+            --accent: #d4a373;
+            --accent-bg: #faedcd;
+            --bg: #f4f7f5;
+            --card: #ffffff;
+            --text: #1f2937;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        /* Hero Section */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 36px 20px 56px;
+            text-align: center;
+            border-bottom-left-radius: 28px;
+            border-bottom-right-radius: 28px;
+            box-shadow: 0 10px 25px rgba(27, 67, 50, 0.18);
+        }
+
+        .badge-top {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(6px);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255,255,255,0.25);
+        }
+
+        header h1 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        header p.subtitle {
+            font-size: 0.92rem;
+            opacity: 0.9;
+            max-width: 480px;
+            margin: 0 auto 20px;
+        }
+
+        /* Countdown */
+        .countdown-grid {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            max-width: 360px;
+            margin: 0 auto;
+        }
+
+        .cd-box {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 14px;
+            padding: 10px 8px;
+            flex: 1;
+            backdrop-filter: blur(4px);
+        }
+
+        .cd-num {
+            display: block;
+            font-size: 1.35rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .cd-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            opacity: 0.85;
+            letter-spacing: 0.5px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 640px;
+            margin: -32px auto 0;
+            padding: 0 16px;
+        }
+
+        /* Info Card */
+        .card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+            margin-bottom: 18px;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .info-icon {
+            width: 38px;
+            height: 38px;
+            background: #eef5f0;
+            color: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            flex-shrink: 0;
+        }
+
+        .info-content h4 {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .info-content p {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .action-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--border);
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1;
+            min-width: 140px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: none;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-wa {
+            background: #25D366;
+            color: white;
+        }
+
+        .btn-outline {
+            background: #f3f4f6;
+            color: var(--text);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            background: #e5ece8;
+            padding: 5px;
+            border-radius: 14px;
+            margin-bottom: 18px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: transparent;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .section-panel {
+            display: none;
+        }
+
+        .section-panel.active {
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Progress Bar */
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .progress-header h3 {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .progress-pct {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--primary-light);
+            background: #eef5f0;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-light), var(--success));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Checklist */
+        .cat-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--primary-light);
+            letter-spacing: 0.5px;
+            margin: 16px 0 8px;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 11px 12px;
+            background: #f9fafb;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .check-item:hover {
+            border-color: #cbd5e1;
+        }
+
+        .check-item.checked {
+            background: #f0fdf4;
+            border-color: #bbf7d0;
+        }
+
+        .check-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .check-left input[type="checkbox"] {
+            width: 19px;
+            height: 19px;
+            accent-color: var(--primary);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .check-text {
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: color 0.15s;
+        }
+
+        .check-item.checked .check-text {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .del-btn {
+            background: none;
+            border: none;
+            color: #9ca3af;
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 2px 6px;
+            border-radius: 6px;
+        }
+
+        .del-btn:hover {
+            color: var(--danger);
+            background: #fee2e2;
+        }
+
+        .add-form {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .add-form input, .add-form select {
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 0.88rem;
+            outline: none;
+        }
+
+        .add-form input {
+            flex: 1;
+        }
+
+        .add-form input:focus {
+            border-color: var(--primary);
+        }
+
+        /* Itinerary Timeline */
+        .day-badge {
+            display: inline-block;
+            background: var(--accent-bg);
+            color: #7f4f24;
+            font-weight: 800;
+            font-size: 0.82rem;
+            padding: 5px 12px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 22px;
+            border-left: 2px dashed #cbd5e1;
+            margin-left: 8px;
+        }
+
+        .tl-item {
+            position: relative;
+            margin-bottom: 18px;
+            background: #f9fafb;
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+        }
+
+        .tl-item::before {
+            content: '';
+            position: absolute;
+            left: -29px;
+            top: 16px;
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            border: 3px solid #d8f3dc;
+            border-radius: 50%;
+        }
+
+        .tl-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+
+        .tl-time {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--primary-light);
+            background: #e6f4ea;
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .tl-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .tl-desc {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .note-box {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #92400e;
+            font-size: 0.82rem;
+            padding: 10px 14px;
+            border-radius: 12px;
+            margin-bottom: 14px;
+        }
+
+        /* Toast */
+        #toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: #1f2937;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+            z-index: 999;
+        }
+
+        #toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="badge-top">✨ NEW YEAR 2027 EDITION</div>
+    <h1>🌿 Family Gathering</h1>
+    <p class="subtitle">Kumpul santai, melepas penat, dan mempererat kebersamaan keluarga di awal tahun baru.</p>
+
+    <div class="countdown-grid" id="countdown">
+        <div class="cd-box"><span class="cd-num" id="cd-days">00</span><span class="cd-label">Hari</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-hours">00</span><span class="cd-label">Jam</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-mins">00</span><span class="cd-label">Menit</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-secs">00</span><span class="cd-label">Detik</span></div>
+    </div>
+</header>
+
+<div class="container">
+    <!-- Event Info Card -->
+    <div class="card">
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-icon">📅</div>
+                <div class="info-content">
+                    <h4>Hari & Tanggal</h4>
+                    <p>Jum'at, 1 Januari – Sabtu, 2 Januari 2027</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">📍</div>
+                <div class="info-content">
+                    <h4>Lokasi</h4>
+                    <p>The ANP Villas</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">🕒</div>
+                <div class="info-content">
+                    <h4>Waktu</h4>
+                    <p>Menyusul / Menyesuaikan (Estimasi Check-in 14.00 WIB)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-row">
+            <a href="https://maps.google.com/?q=The+ANP+Villas" target="_blank" class="btn btn-outline">🗺️ Buka Maps</a>
+            <button onclick="downloadICS()" class="btn btn-primary">🔔 Simpan Reminder</button>
+            <button onclick="shareWA()" class="btn btn-wa">💬 Share WA</button>
+        </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('checklist', this)">✅ Checklist Persiapan</button>
+        <button class="tab-btn" onclick="switchTab('itinerary', this)">🗓️ Rundown / Itinerary</button>
+    </div>
+
+    <!-- TAB 1: CHECKLIST -->
+    <div id="tab-checklist" class="section-panel active">
+        <div class="card">
+            <div class="progress-header">
+                <h3>Kesiapan Barang & Perlengkapan</h3>
+                <span class="progress-pct" id="progress-text">0%</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progress-bar"></div>
+            </div>
+
+            <div id="checklist-container"></div>
+
+            <!-- Add Item -->
+            <form class="add-form" onsubmit="addItem(event)">
+                <select id="new-cat">
+                    <option value="Pribadi">👕 Pribadi</option>
+                    <option value="Konsumsi">🍢 Konsumsi</option>
+                    <option value="Keluarga">🎲 Keluarga</option>
+                </select>
+                <input type="text" id="new-item-input" placeholder="Tambah barang bawaan..." required>
+                <button type="submit" class="btn btn-primary" style="flex:0; min-width:auto;">+</button>
+            </form>
+
+            <div style="text-align:right; margin-top:12px;">
+                <button onclick="resetChecklist()" style="background:none; border:none; color:var(--text-muted); font-size:0.78rem; text-decoration:underline; cursor:pointer;">Reset ke bawaan awal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 2: ITINERARY -->
+    <div id="tab-itinerary" class="section-panel">
+        <div class="card">
+            <div class="note-box">
+                💡 <strong>Catatan:</strong> Jam di bawah ini adalah draf estimasi santai dan fleksibel menyesuaikan kesepakatan keluarga.
+            </div>
+
+            <!-- Day 1 -->
+            <span class="day-badge">📅 HARI 1 — Jum'at, 1 Januari 2027</span>
+            <div class="timeline" id="itinerary-day1"></div>
+
+            <!-- Day 2 -->
+            <span class="day-badge" style="margin-top:8px;">📅 HARI 2 — Sabtu, 2 Januari 2027</span>
+            <div class="timeline" id="itinerary-day2"></div>
+
+            <!-- Add Itinerary -->
+            <form class="add-form" onsubmit="addAgenda(event)" style="flex-wrap:wrap; margin-top:16px; padding-top:14px; border-top:1px dashed var(--border);">
+                <select id="agenda-day">
+                    <option value="1">Hari 1</option>
+                    <option value="2">Hari 2</option>
+                </select>
+                <input type="text" id="agenda-time" placeholder="Jam (misal: 16.00)" style="max-width:130px;" required>
+                <input type="text" id="agenda-title" placeholder="Nama kegiatan..." required>
+                <button type="submit" class="btn btn-primary" style="width:100%;">+ Tambah Agenda</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="toast">Tersimpan!</div>
+
+<script>
+    // --- 1. COUNTDOWN TIMER (Target: 1 Jan 2027, 08:00 WIB) ---
+    const targetDate = new Date("2027-01-01T08:00:00+07:00").getTime();
+
+    function updateCountdown() {
+        const now = new Date().getTime();
+        const diff = targetDate - now;
+
+        if (diff <= 0) {
+            document.getElementById("countdown").innerHTML = "<div style='padding:10px; font-weight:700;'>🎉 Acara Sedang Berlangsung / Selesai!</div>";
+            return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById("cd-days").innerText = String(days).padStart(2, '0');
+        document.getElementById("cd-hours").innerText = String(hours).padStart(2, '0');
+        document.getElementById("cd-mins").innerText = String(mins).padStart(2, '0');
+        document.getElementById("cd-secs").innerText = String(secs).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // --- 2. CHECKLIST DATA & LOGIC ---
+    const defaultChecklist = [
+        { id: 1, cat: "Pribadi", text: "Baju ganti 2 hari & baju tidur hangat", done: false },
+        { id: 2, cat: "Pribadi", text: "Pakaian renang / baju santai villa", done: false },
+        { id: 3, cat: "Pribadi", text: "Perlengkapan mandi & skincare pribadi", done: false },
+        { id: 4, cat: "Pribadi", text: "Obat-obatan pribadi & minyak angin", done: false },
+        { id: 5, cat: "Pribadi", text: "Charger HP, powerbank & kabel roll", done: false },
+        { id: 6, cat: "Konsumsi", text: "Snack / camilan keluarga & kopi/teh", done: false },
+        { id: 7, cat: "Konsumsi", text: "Bahan BBQ (sosis, jagung, daging, bumbu)", done: false },
+        { id: 8, cat: "Konsumsi", text: "Air mineral galon / minuman dingin", done: false },
+        { id: 9, cat: "Keluarga", text: "Kartu UNO / board game / speaker portable", done: false },
+        { id: 10, cat: "Keluarga", text: "Kado tukar kado awal tahun (opsional)", done: false }
+    ];
+
+    let checklist = JSON.parse(localStorage.getItem("anp_checklist_2027")) || defaultChecklist;
+
+    function saveChecklist() {
+        localStorage.setItem("anp_checklist_2027", JSON.stringify(checklist));
+        renderChecklist();
+    }
+
+    function renderChecklist() {
+        const container = document.getElementById("checklist-container");
+        container.innerHTML = "";
+
+        const categories = ["Pribadi", "Konsumsi", "Keluarga"];
+        const catIcons = { "Pribadi": "👕 Perlengkapan Pribadi", "Konsumsi": "🍢 Konsumsi & BBQ", "Keluarga": "🎲 Hiburan & Bersama" };
+
+        categories.forEach(cat => {
+            const items = checklist.filter(i => i.cat === cat);
+            if (items.length > 0) {
+                const title = document.createElement("div");
+                title.className = "cat-title";
+                title.innerText = catIcons[cat] || cat;
+                container.appendChild(title);
+
+                items.forEach(item => {
+                    const div = document.createElement("div");
+                    div.className = `check-item ${item.done ? 'checked' : ''}`;
+                    div.innerHTML = `
+                        <label class="check-left">
+                            <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleItem(${item.id})">
+                            <span class="check-text">${escapeHTML(item.text)}</span>
+                        </label>
+                        <button class="del-btn" onclick="deleteItem(${item.id})" title="Hapus">×</button>
+                    `;
+                    container.appendChild(div);
+                });
+            }
+        });
+
+        // Update Progress
+        const total = checklist.length;
+        const doneCount = checklist.filter(i => i.done).length;
+        const pct = total === 0 ? 0 : Math.round((doneCount / total) * 100);
+        document.getElementById("progress-text").innerText = `${doneCount}/${total} (${pct}%)`;
+        document.getElementById("progress-bar").style.width = `${pct}%`;
+    }
+
+    function toggleItem(id) {
+        checklist = checklist.map(item => item.id === id ? { ...item, done: !item.done } : item);
+        saveChecklist();
+    }
+
+    function addItem(e) {
+        e.preventDefault();
+        const input = document.getElementById("new-item-input");
+        const cat = document.getElementById("new-cat").value;
+        if (!input.value.trim()) return;
+
+        checklist.push({
+            id: Date.now(),
+            cat: cat,
+            text: input.value.trim(),
+            done: false
+        });
+        input.value = "";
+        saveChecklist();
+        showToast("Barang ditambahkan ke checklist!");
+    }
+
+    function deleteItem(id) {
+        checklist = checklist.filter(i => i.id !== id);
+        saveChecklist();
+    }
+
+    function resetChecklist() {
+        if (confirm("Kembalikan daftar checklist ke pengaturan awal?")) {
+            checklist = [...defaultChecklist];
+            saveChecklist();
+            showToast("Checklist direset!");
+        }
+    }
+
+    // --- 3. ITINERARY DATA & LOGIC ---
+    const defaultItinerary = [
+        { id: 101, day: "1", time: "Pagi - Siang", title: "Perjalanan Menuju Lokasi", desc: "Berangkat santai bersama keluarga menuju The ANP Villas." },
+        { id: 102, day: "1", time: "14.00 WIB", title: "Check-in & Pembagian Kamar", desc: "Istirahat sejenak, beres-beres barang, dan menikmati suasana villa." },
+        { id: 103, day: "1", time: "16.00 WIB", title: "Waktu Santai & Coffee Break", desc: "Ngobrol santai, berenang, atau main games ringan bareng." },
+        { id: 104, day: "1", time: "19.00 WIB", title: "Makan Malam & BBQ Keluarga", desc: "Bakar-bakaran, makan malam bersama, dan bercengkerama." },
+        { id: 105, day: "1", time: "21.00 WIB", title: "Quality Time / Tukar Kado", desc: "Sesi ngobrol hangat awal tahun baru & istirahat malam." },
+        { id: 201, day: "2", time: "07.30 WIB", title: "Sarapan Pagi Bersama", desc: "Menikmati udara pagi dan sarapan santai di area villa." },
+        { id: 202, day: "2", time: "09.30 WIB", title: "Foto Keluarga & Free Time", desc: "Sesi foto bersama seluruh keluarga untuk kenang-kenangan 2027." },
+        { id: 203, day: "2", time: "11.30 WIB", title: "Packing & Persiapan Check-out", desc: "Cek kembali barang bawaan agar tidak ada yang tertinggal." },
+        { id: 204, day: "2", time: "12.00 WIB", title: "Check-out & Perjalanan Pulang", desc: "Sayonara The ANP Villas, hati-hati di jalan pulang!" }
+    ];
+
+    let itinerary = JSON.parse(localStorage.getItem("anp_itinerary_2027")) || defaultItinerary;
+
+    function renderItinerary() {
+        const d1 = document.getElementById("itinerary-day1");
+        const d2 = document.getElementById("itinerary-day2");
+        d1.innerHTML = "";
+        d2.innerHTML = "";
+
+        itinerary.forEach(act => {
+            const el = document.createElement("div");
+            el.className = "tl-item";
+            el.innerHTML = `
+                <div class="tl-top">
+                    <span class="tl-time">🕒 ${escapeHTML(act.time)}</span>
+                    <button class="del-btn" onclick="deleteAgenda(${act.id})" title="Hapus agenda">×</button>
+                </div>
+                <div class="tl-title">${escapeHTML(act.title)}</div>
+                ${act.desc ? `<div class="tl-desc">${escapeHTML(act.desc)}</div>` : ''}
+            `;
+            if (act.day === "1") d1.appendChild(el);
+            else d2.appendChild(el);
+        });
+    }
+
+    function addAgenda(e) {
+        e.preventDefault();
+        const day = document.getElementById("agenda-day").value;
+        const time = document.getElementById("agenda-time").value.trim();
+        const title = document.getElementById("agenda-title").value.trim();
+        if (!time || !title) return;
+
+        itinerary.push({ id: Date.now(), day, time, title, desc: "Agenda tambahan keluarga" });
+        localStorage.setItem("anp_itinerary_2027", JSON.stringify(itinerary));
+        document.getElementById("agenda-time").value = "";
+        document.getElementById("agenda-title").value = "";
+        renderItinerary();
+        showToast("Agenda baru ditambahkan!");
+    }
+
+    function deleteAgenda(id) {
+        itinerary = itinerary.filter(a => a.id !== id);
+        localStorage.setItem("anp_itinerary_2027", JSON.stringify(itinerary));
+        renderItinerary();
+    }
+
+    // --- 4. REMINDER (.ICS CALENDAR) & SHARE WA ---
+    function downloadICS() {
+        const icsContent = [
+            "BEGIN:VCALENDAR",
+            "VERSION:2.0",
+            "PRODID:-//Family Gathering//ANP Villas 2027//ID",
+            "BEGIN:VEVENT",
+            "DTSTART:20270101T070000Z",
+            "DTEND:20270102T050000Z",
+            "SUMMARY:🌿 Family Gathering - The ANP Villas",
+            "LOCATION:The ANP Villas",
+            "DESCRIPTION:Kumpul santai, melepas penat, bercengkerama, dan menikmati kebersamaan keluarga di awal tahun baru 2027.",
+            "BEGIN:VALARM",
+            "TRIGGER:-P1D",
+            "ACTION:DISPLAY",
+            "DESCRIPTION:Reminder: Besok Family Gathering di The ANP Villas!",
+            "END:VALARM",
+            "END:VEVENT",
+            "END:VCALENDAR"
+        ].join("\r\n");
+
+        const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "Reminder-Family-Gathering-2027.ics";
+        link.click();
+        showToast("File pengingat kalender diunduh!");
+    }
+
+    function shareWA() {
+        const done = checklist.filter(i => i.done).length;
+        const total = checklist.length;
+        const pageUrl = window.location.href;
+        const text = `🌿 *REMINDER FAMILY GATHERING 2027* 🌿\n\n` +
+                     `📅 *Tanggal:* Jum'at, 1 Jan - Sabtu, 2 Jan 2027\n` +
+                     `📍 *Lokasi:* The ANP Villas\n` +
+                     `✅ *Progres Checklist Saya:* ${done}/${total} item siap\n\n` +
+                     `Cek rundown & checklist persiapan lengkapnya di sini ya:\n${pageUrl}`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    // --- UTILS ---
+    function switchTab(tabName, btn) {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".section-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`tab-${tabName}`).classList.add("active");
+    }
+
+    function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.innerText = msg;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2500);
+    }
+
+    function escapeHTML(str) {
+        return str.replace(/[&<>'"]/g, tag => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+        }[tag]));
+    }
+
+    // Init
+    renderChecklist();
+    renderItinerary();
+</script>
+
+</body>
+</html>
